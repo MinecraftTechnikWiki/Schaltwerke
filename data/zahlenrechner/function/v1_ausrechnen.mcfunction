@@ -1,12 +1,12 @@
-# Debug:
-$tellraw @s "zahl1: $(zahl1), zahl2: $(zahl2), operator: $(operator)"
-
-# Daten aus GUI auslesen und temporär in Datenspeicher und Scoreboard eintragen
+# Daten aus dem Dialog auslesen und in Datenspeicher und Punkte-Ziel eintragen
 $data modify storage zahlenrechner:daten zahl1 set value $(zahl1)
 $data modify storage zahlenrechner:daten zahl2 set value $(zahl2)
 
 $scoreboard players set .operator zahlenrechner $(operator)
 
+# Standardmäßig die Zahlen mit 100 multiplizieren, damit auch die Nachkommastellen berechnet werden.
+# Bei der Potenz (6) führt dies zu unerwünschtem Verhalten, deshalb ohne Multiplikation in das Punkte-Ziel übertragen.
+# Bei der Division (4) darf die Multiplikation nur bei der ersten Zahl geschehen.
 execute unless score .operator zahlenrechner matches 6 store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 100
 execute unless score .operator zahlenrechner matches 6 unless score .operator zahlenrechner matches 4 store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 100
 execute if score .operator zahlenrechner matches 6 store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 1
@@ -36,12 +36,4 @@ execute if score .operator zahlenrechner matches 7 run function zahlenrechner:au
 function zahlenrechner:v1_ergebnis_finalisieren
 
 # Ergebnis ausgeben
-# dialog show @s zahlenrechner:ausgabe
-tellraw @s [\
-    "Rechnung: ",\
-    {nbt: "zahl1", storage: "zahlenrechner:daten"}, " ",\
-    {nbt: "operator", storage: "zahlenrechner:daten"}, " ",\
-    {nbt: "zahl2", storage: "zahlenrechner:daten"}, " ",\
-    "= ",\
-    {nbt: "ergebnis", storage: "zahlenrechner:daten"}\
-]
+function zahlenrechner:v1_ausgabe with storage zahlenrechner:daten

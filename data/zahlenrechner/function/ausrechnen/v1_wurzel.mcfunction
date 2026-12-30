@@ -1,16 +1,13 @@
+# Zeichen für Operator festlegen
 data modify storage zahlenrechner:daten operator set value "√"
 
-# Eingabedaten abspeichern
+# Berechnung vorbereiten
 scoreboard players operation .wurzel_x zahlenrechner = .zahl1 zahlenrechner
 scoreboard players operation .wurzel_a zahlenrechner = .zahl1 zahlenrechner
 
-# # Eingabe multiplizieren, um Nachkommastellen zu berechnen
-# scoreboard players operation .wurzel_x zahlenrechner *= #10000 zahlenrechner
-# scoreboard players operation .wurzel_a zahlenrechner *= #10000 zahlenrechner
-
-# Rechenschleife starten
+# Ausrechnen
 function zahlenrechner:ausrechnen/v1_wurzel_schritt
 
-# Ergebnis übertragen
+# Ergebnis zurückgeben
 scoreboard players operation .ergebnis zahlenrechner = .wurzel_x zahlenrechner
 execute store result storage zahlenrechner:daten ergebnis float 10 run scoreboard players get .ergebnis zahlenrechner
