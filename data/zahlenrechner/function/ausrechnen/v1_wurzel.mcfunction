@@ -13,4 +13,4 @@ function zahlenrechner:ausrechnen/v1_wurzel_schritt
 
 # Ergebnis übertragen
 scoreboard players operation .ergebnis zahlenrechner = .wurzel_x zahlenrechner
-execute store result storage zahlenrechner:daten ergebnis float 1 run scoreboard players get .ergebnis zahlenrechner
+execute store result storage zahlenrechner:daten ergebnis float 10 run scoreboard players get .ergebnis zahlenrechner
