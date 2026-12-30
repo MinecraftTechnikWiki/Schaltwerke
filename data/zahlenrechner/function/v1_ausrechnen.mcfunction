@@ -1,14 +1,17 @@
 # Debug:
 $tellraw @s "zahl1: $(zahl1), zahl2: $(zahl2), operator: $(operator)"
 
-# Daten aus GUI auslesen und temporär in Datenspeicher speichern
+# Daten aus GUI auslesen und temporär in Datenspeicher und Scoreboard eintragen
 $data modify storage zahlenrechner:daten zahl1 set value $(zahl1)
 $data modify storage zahlenrechner:daten zahl2 set value $(zahl2)
 
-# Daten in Scoreboard eintragen
-execute store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 100
-execute store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 100
 $scoreboard players set .operator zahlenrechner $(operator)
+
+execute unless score .operator zahlenrechner matches 6 store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 100
+execute unless score .operator zahlenrechner matches 6 unless score .operator zahlenrechner matches 4 store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 100
+execute if score .operator zahlenrechner matches 6 store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 1
+execute if score .operator zahlenrechner matches 6 store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 1
+execute if score .operator zahlenrechner matches 4 store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 1
 scoreboard players set .ergebnis zahlenrechner 0
 
 # == Operatoren ==
@@ -26,7 +29,7 @@ execute if score .operator zahlenrechner matches 2 run function zahlenrechner:au
 execute if score .operator zahlenrechner matches 3 run function zahlenrechner:ausrechnen/v1_mul
 execute if score .operator zahlenrechner matches 4 run function zahlenrechner:ausrechnen/v1_div
 execute if score .operator zahlenrechner matches 5 run function zahlenrechner:ausrechnen/v1_mod
-# execute if score .operator zahlenrechner matches 6 run function zahlenrechner:ausrechnen/v1_pot
+execute if score .operator zahlenrechner matches 6 run function zahlenrechner:ausrechnen/v1_pot
 execute if score .operator zahlenrechner matches 7 run function zahlenrechner:ausrechnen/v1_wurzel
 
 # Falls nötig, dass ergebnis wieder durch 100 teilen und mit 2 Kommastellen anzeigen
