@@ -1,9 +1,13 @@
 # Debug:
 $tellraw @s "zahl1: $(zahl1), zahl2: $(zahl2), operator: $(operator)"
 
+# Daten aus GUI auslesen und temporär in Datenspeicher speichern
+$data modify storage zahlenrechner:daten zahl1 set value $(zahl1)
+$data modify storage zahlenrechner:daten zahl2 set value $(zahl2)
+
 # Daten in Scoreboard eintragen
-$scoreboard players set .zahl1 zahlenrechner $(zahl1)
-$scoreboard players set .zahl2 zahlenrechner $(zahl2)
+execute store result score .zahl1 zahlenrechner run data get storage zahlenrechner:daten zahl1 100
+execute store result score .zahl2 zahlenrechner run data get storage zahlenrechner:daten zahl2 100
 $scoreboard players set .operator zahlenrechner $(operator)
 scoreboard players set .ergebnis zahlenrechner 0
 
@@ -21,6 +25,8 @@ execute if score .operator zahlenrechner matches 1 run function zahlenrechner:au
 execute if score .operator zahlenrechner matches 2 run function zahlenrechner:ausrechnen/v1_sub
 execute if score .operator zahlenrechner matches 3 run function zahlenrechner:ausrechnen/v1_mul
 execute if score .operator zahlenrechner matches 4 run function zahlenrechner:ausrechnen/v1_div
+# execute if score .operator zahlenrechner matches 5 run function zahlenrechner:ausrechnen/v1_mod
+# execute if score .operator zahlenrechner matches 6 run function zahlenrechner:ausrechnen/v1_pot
 execute if score .operator zahlenrechner matches 7 run function zahlenrechner:ausrechnen/v1_wurzel
 
 # Falls nötig, dass ergebnis wieder durch 100 teilen und mit 2 Kommastellen anzeigen
@@ -28,9 +34,11 @@ function zahlenrechner:v1_ergebnis_finalisieren
 
 # Ergebnis ausgeben
 # dialog show @s zahlenrechner:ausgabe
-tellraw @s ["Rechnung: ",\
-           {"score": {"name": ".zahl1", "objective": "zahlenrechner"}}, " ",\
-           {nbt: "operator", storage: "zahlenrechner:daten"}, " ",\
-           {"score": {"name": ".zahl2", "objective": "zahlenrechner"}}, " ",\
-           "= ",\
-           {nbt: "ergebnis", storage: "zahlenrechner:daten"}]
+tellraw @s [\
+    "Rechnung: ",\
+    {nbt: "zahl1", storage: "zahlenrechner:daten"}, " ",\
+    {nbt: "operator", storage: "zahlenrechner:daten"}, " ",\
+    {nbt: "zahl2", storage: "zahlenrechner:daten"}, " ",\
+    "= ",\
+    {nbt: "ergebnis", storage: "zahlenrechner:daten"}\
+]

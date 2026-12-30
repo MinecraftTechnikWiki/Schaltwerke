@@ -8,11 +8,11 @@
             "type": "minecraft:plain_message",
             "contents": [
                 "Rechnung: ",
-                {"score": {"name": ".zahl1", "objective": "zahlenrechner"}},
-                {"score": {"name": ".operator", "objective": "zahlenrechner"}},
-                {"score": {"name": ".zahl2", "objective": "zahlenrechner"}},
+                {"nbt": "zahl2", "storage": "zahlenrechner:daten"},
+                {"nbt": "operator", "storage": "zahlenrechner:daten"},
+                {"nbt": "zahl2", "storage": "zahlenrechner:daten"},
                 {"text": "="},
-                {"score": {"name": ".ergebnis", "objective": "zahlenrechner"}}
+                {"nbt": "ergebnis", "storage": "zahlenrechner:daten"}
             ]
         }
     ],
