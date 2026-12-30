@@ -25,7 +25,7 @@ execute if score .operator zahlenrechner matches 1 run function zahlenrechner:au
 execute if score .operator zahlenrechner matches 2 run function zahlenrechner:ausrechnen/v1_sub
 execute if score .operator zahlenrechner matches 3 run function zahlenrechner:ausrechnen/v1_mul
 execute if score .operator zahlenrechner matches 4 run function zahlenrechner:ausrechnen/v1_div
-# execute if score .operator zahlenrechner matches 5 run function zahlenrechner:ausrechnen/v1_mod
+execute if score .operator zahlenrechner matches 5 run function zahlenrechner:ausrechnen/v1_mod
 # execute if score .operator zahlenrechner matches 6 run function zahlenrechner:ausrechnen/v1_pot
 execute if score .operator zahlenrechner matches 7 run function zahlenrechner:ausrechnen/v1_wurzel
 
