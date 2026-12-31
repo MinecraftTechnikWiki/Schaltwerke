@@ -17,4 +17,4 @@ data merge storage zahlenrechner:daten {zahl1: 0, zahl2: 0, operator: "", ergebn
 # data multiscoreboard toggle storage zahlenrechner:daten
 
 # Gegenstand zum Öffnen des Rechners verteilen
-give @a[distance=..10] minecraft:stick[minecraft:custom_data={id:"zahlenrechner:v1_starten"}, minecraft:consumable={consume_seconds:0.05}, minecraft:use_cooldown={seconds:0.5}]
+give @a[distance=..10] minecraft:stick[minecraft:custom_data={id:"zahlenrechner:v1_starten"}, minecraft:consumable={consume_seconds:0.05}, minecraft:use_cooldown={seconds:0.5}, item_name="Zahlenrechner", lore=[["", {text: "Rechtsklicken", bold: true}, ", um den Zahlenrechner zu öffnen"]]]
