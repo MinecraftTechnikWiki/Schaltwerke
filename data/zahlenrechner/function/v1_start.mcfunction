@@ -15,3 +15,6 @@ scoreboard players set #10000 zahlenrechner 10000
 # Datenspeicher für die Unterstützung von rationalen Zahlen initialisieren
 data merge storage zahlenrechner:daten {zahl1: 0, zahl2: 0, operator: "", ergebnis: 0}
 # data multiscoreboard toggle storage zahlenrechner:daten
+
+# Gegenstand zum Öffnen des Rechners verteilen
+give @a[distance=..10] minecraft:stick[minecraft:custom_data={id:"zahlenrechner:v1_starten"}, minecraft:consumable={consume_seconds:0.05}, minecraft:use_cooldown={seconds:0.5}]
