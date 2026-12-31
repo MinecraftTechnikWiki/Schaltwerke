@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "used": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:stick",
+          "predicates": {
+            "minecraft:custom_data": {
+              "id": "zahlenrechner:v1_starten"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "zahlenrechner:v1_rechner_starten"
+  },
+  "sends_telemetry_event": false
+}
